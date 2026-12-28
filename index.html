@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Squeaky</title>
+<meta name="claude:search" content="Squeaky, a playable 3D window washing game. Drive Bo, a furry creature in a tub on a cherry picker, and spray dirty windows clean across 80 levels in eight worlds, from Little Town to a Moon Base. Dirty water runs down, neighbours open their curtains, and saving water earns diamonds. Awnings, water wheels, swinging buoys, ice, balloons, sandstorms, snails, drones and portals get in the way.">
+<meta name="description" content="Spray eight worlds squeaky clean with Bo. 80 levels, no ads.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#29b3ff"><meta name="color-scheme" content="light only">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Squeaky"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="icon" type="image/png" href="assets/icon-192.png">
+<!--start-->
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/375x667.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/414x896.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/375x812.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/390x844.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/393x852.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/402x874.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/420x912.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/428x926.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/430x932.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="assets/start/440x956.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:744px) and (device-height:1133px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/744x1133.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:820px) and (device-height:1180px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/820x1180.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:834px) and (device-height:1194px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/834x1194.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:834px) and (device-height:1210px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/834x1210.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/1024x1366.jpg">
+<link rel="apple-touch-startup-image" media="(device-width:1032px) and (device-height:1376px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="assets/start/1032x1376.jpg">
+<link rel="preload" href="assets/allo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js">
+</head><body>
+<main id="stage">
+ <canvas id="c" aria-label="Bo on his cherry picker in front of a house with dirty windows"></canvas>
+ <div id="zand" aria-hidden="true"></div>
+ <div id="hud" class="uit">
+  <button id="pauze" aria-label="Pause"><img src="assets/ui/pauze.webp" alt=""></button>
+  <div id="meter"><div id="buis" role="img" aria-label="Water left"><canvas id="golf" width="300" height="38"></canvas><img src="assets/ui/meter.webp" alt=""></div><div id="edels" role="img" aria-label="Diamonds still within reach"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div></div>
+  <div id="hoog" role="slider" tabindex="0" aria-label="Lift height" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><img src="assets/ui/rail.webp" alt=""><b><img src="assets/ui/hendel.webp" alt=""></b></div>
+  <button id="spuit" aria-label="Spray, drag to aim"><img src="assets/ui/spuit.webp" alt=""></button>
+  <div id="uitleg" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 26V9.500a4 4 0 0 1 8 0V20l12 2.600c3 .7 4.500 2.900 4 6L39.500 38c-.7 4-3.500 6-7.500 6h-7.500c-3 0-5-1-6.700-3.500L9 29.500c-2.300-3.500 1.700-6.800 4.700-4.300z" fill="#fff" stroke="#12333b" stroke-width="3" stroke-linejoin="round"/></svg></div>
+ </div>
+ <div id="dim"></div>
+ <div id="titel" class="laag"><img class="logo" src="assets/ui/logo.webp" alt="Squeaky"><div class="onder"><div class="hoek"><button id="tMuziek" class="mz" aria-label="Music on or off"><img src="assets/ui/muziek.webp" alt=""></button><button id="tGeluid" class="gl" aria-label="Sound on or off"><img src="assets/ui/geluid.webp" alt=""></button></div><button id="start" class="" aria-label="Play"><img src="assets/ui/start.webp" alt=""></button><div class="hoek re"><button id="hoedKnop" aria-label="Hats for Bo"><img src="assets/ui/hoed.webp" alt=""></button><div class="pil"><i class="gem"></i><span class="tg">0</span></div></div></div></div>
+ <div id="levels" class="laag" hidden><header><button id="terug" aria-label="Back to the worlds"><img src="assets/ui/kaart.webp" alt=""></button><h2 class="num">Little Town</h2><span class="tel"><img src="assets/ui/eend.webp" alt=""><b class="num te">0/10</b></span></header><div id="tegels"></div></div>
+ <div id="werelden" class="laag" hidden><header><button id="terug3" aria-label="Back to the title screen"><img src="assets/ui/huis.webp" alt=""></button><h2 class="num">Worlds</h2><span></span></header><div id="kaarten"></div></div>
+ <div id="hoeden" class="laag" hidden><header><button id="terug2" aria-label="Back to the title screen"><img src="assets/ui/huis.webp" alt=""></button></header><div id="rek"></div></div>
+ <div id="stop" class="laag" hidden role="dialog" aria-label="Pause"><div class="scene"><div class="stapel"><img class="bo" src="assets/ui/bo_slaap.webp" alt=""><span class="zzz num">Z</span><div class="paneel"></div><img class="kop" src="assets/ui/pauzetekst.webp" alt="Pause"><div class="knoppen k1"><button id="opnieuw1" class="" aria-label="Restart"><img src="assets/ui/opnieuw.webp" alt=""></button><button id="verder" class="groot" aria-label="Resume"><img src="assets/ui/speel.webp" alt=""></button><button id="naarLevels" class="" aria-label="All levels"><img src="assets/ui/kaart.webp" alt=""></button></div><div class="knoppen k2"><button id="pMuziek" class="mz" aria-label="Music on or off"><img src="assets/ui/muziek.webp" alt=""></button><button id="geluid" class="gl" aria-label="Sound on or off"><img src="assets/ui/geluid.webp" alt=""></button></div></div></div></div>
+ <div id="klaar" class="laag" hidden role="dialog" aria-label="Level complete"><div id="stralen"></div><canvas id="bellen"></canvas><div class="scene"><div class="stapel"><img class="bo" src="assets/ui/bo_blij.webp" alt=""><div class="paneel"></div><img class="kop" src="assets/ui/schoon.webp" alt="Squeaky clean"><div id="prijs"><span><i class="gem"></i></span><span><i class="gem"></i></span><span><i class="gem"></i></span></div><img id="vondst" src="assets/ui/eend.webp" alt="Duck"><button id="nieuw" hidden></button><div id="stats" class="num"><span><svg viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0C5 10 12 2 12 2z" fill="#35c3ff" stroke="#0a1c54" stroke-width="3" stroke-linejoin="round"/></svg><b id="sw">0%</b></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="#fff" stroke="#0a1c54" stroke-width="3"/><path d="M12 7v5.500l3.500 2" fill="none" stroke="#0a1c54" stroke-width="3" stroke-linecap="round"/></svg><b id="st">0:00</b></span></div><div class="knoppen k1"><button id="kLevels" class="" aria-label="All levels"><img src="assets/ui/kaart.webp" alt=""></button><button id="volgende" class="groot" aria-label="Next level"><img src="assets/ui/volgende.webp" alt=""></button><button id="opnieuw2" class="" aria-label="Play again"><img src="assets/ui/opnieuw.webp" alt=""></button></div></div></div></div>
+ <div id="roepen" aria-live="polite"></div><div id="bord" aria-live="polite"></div>
+ <div id="veeg" aria-hidden="true"><i></i><img src="assets/ui/trekker.webp" alt=""></div>
+ <pre id="proef" hidden></pre>
+ <div id="load"><img src="assets/icon-192.png" alt=""><div class="spoor"><i id="balk"></i></div></div>
+</main>
+<script type="module" src="src/game.js"></script>
+<script type="module">if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>

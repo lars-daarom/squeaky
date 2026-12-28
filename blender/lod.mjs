@@ -1,0 +1,16 @@
+import {MeshoptSimplifier as S} from 'meshoptimizer';import fs from 'fs';await S.ready;
+const TY={int16:Int16Array,int8:Int8Array,uint8:Uint8Array,uint16:Uint16Array,uint32:Uint32Array};
+function doe(naam,plan){const m=JSON.parse(fs.readFileSync(naam+'.json')),b=fs.readFileSync(naam+'.bin'),raw=b.buffer.slice(b.byteOffset,b.byteOffset+b.length);const g=k=>{const[o,n,t]=m[k];return new TY[t](raw,o,n)};
+ const uit=[],man={};let off=0;const put=(k,a)=>{while(off%4){uit.push(Buffer.alloc(1));off++}const y=Object.entries(TY).find(([,c])=>a instanceof c)[0];man[k]=[off,a.length,y];const q=Buffer.from(a.buffer,a.byteOffset,a.byteLength);uit.push(q);off+=q.length};let a0=0,a1=0;
+ for(const k in m){if(k==='schaal'){man[k]=m[k];continue}let a=g(k);if(k.endsWith('T')&&plan(k.slice(0,-1))){const p=k.slice(0,-1),[r,e]=plan(p),P=Float32Array.from(g(p+'P')),N=Float32Array.from(g(p+'N')),nv=P.length/3,at=new Float32Array(nv*6),C=m[p+'C']?g(p+'C'):null;for(let i=0;i<nv;i++){for(let j=0;j<3;j++){at[i*6+j]=N[i*3+j]/127;at[i*6+3+j]=C&&C.length===nv*3?C[i*3+j]/255:0}}
+   const[ix]=S.simplifyWithAttributes(Uint32Array.from(a),P,3,at,6,[.25,.25,.25,1.5,1.5,1.5],null,Math.floor(a.length*r/3)*3,e,[]);a0+=a.length/3;a1+=ix.length/3;a=a instanceof Uint16Array?Uint16Array.from(ix):ix}put(k,a)}
+ fs.writeFileSync(naam+'_l.json',JSON.stringify(man));fs.writeFileSync(naam+'_l.bin',Buffer.concat(uit));console.log(naam,'totaal',a0,'->',a1)}
+const H=p=>({hu:[.62,.0011],dv:[.36,.008],dk:[.7,.004],d1:[.5,.01],d2:[.6,.01]})[p],W=p=>({st:[.60,.0010],ve:[.6,.004],wo:[.5,.01],ba:[.4,.01],dr:[.5,.004]})[p],
+ Dg=p=>({luik:[.45,.004],rad:[.6,.005],h_boot:null,trui:null,sok:null,broek:null,vl_drone:null}[p]===undefined?[.6,.005]:{luik:[.45,.004],rad:[.6,.005]}[p]);
+// inpakken: alleen gebruikte punten, dan meshopt-codering. Een bestand per onderdeel.
+import {MeshoptEncoder as E} from 'meshoptimizer';await E.ready;
+function pak(naam,uitn){const m=JSON.parse(fs.readFileSync('uit/'+naam+'_l.json')),b=fs.readFileSync('uit/'+naam+'_l.bin'),raw=b.buffer.slice(b.byteOffset,b.byteOffset+b.length),kop={schaal:{},d:{}},delen=[];let off=0;const zet=u=>{const o=off;delen.push(Buffer.from(u));off+=u.length;while(off%4){delen.push(Buffer.alloc(1));off++}return[o,u.length]};
+ for(const k of Object.keys(m).filter(k=>k.endsWith('T')&&k!=='schaal')){const p=k.slice(0,-1),g=q=>{const[o,n,t]=m[p+q];return new TY[t](raw,o,n)};const ix=Uint32Array.from(g('T')),[rm,nv]=E.reorderMesh(ix,true,true);kop.schaal[p]=m.schaal[p];const herschik=(a,n,T,s)=>{const r=new T(nv*s);for(let i=0;i<rm.length;i++){const j=rm[i];if(j!==0xffffffff)for(let c=0;c<n;c++)r[j*s+c]=a[i*n+c]}return new Uint8Array(r.buffer)};
+  const v=(a,s)=>zet(E.encodeGltfBuffer(a,nv,s,'ATTRIBUTES'));kop.d[p]={nv,ni:ix.length,P:v(herschik(g('P'),3,Int16Array,4),8),N:v(herschik(g('N'),3,Int8Array,4),4),C:v(herschik(g('C'),3,Uint8Array,4),4),M:v(herschik(g('M'),4,Uint8Array,4),4),T:zet(E.encodeGltfBuffer(new Uint8Array(ix.buffer),ix.length,4,'TRIANGLES'))}}
+ let h=Buffer.from(JSON.stringify(kop));h=Buffer.concat([h,Buffer.alloc((4-h.length%4)%4,32)]);const n=Buffer.alloc(4);n.writeUInt32LE(h.length);fs.writeFileSync('../assets/'+uitn+'.bin',Buffer.concat([n,h,...delen]))}
+for(const a of process.argv.slice(2)){const[n,u]=a.split(':');doe('uit/'+n,n.startsWith('huis')?H:n==='dingen'?Dg:W);pak(n,u||n)}

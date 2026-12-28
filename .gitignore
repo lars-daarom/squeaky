@@ -1,0 +1,9 @@
+blender/uit/
+blender/ui/
+blender/node_modules
+blender/*.png
+__pycache__/
+test/*.png
+test/*.jpg
+test/v?.js
+test/lev.js
