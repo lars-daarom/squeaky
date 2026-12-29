@@ -19,6 +19,6 @@ V(ramen=[(4.55,7.15,1),(7.85,7.15,1),(4.55,4.3,1.18),(7.85,4.3,1.18)],top=8.6,da
   deco=['strepen','haan'],bew=V(oor='spriet',mint=(.36,.80,.98),mint2=(.96,.99,1),japon=(.10,.18,.55),hoofd='propeller')),
 V(ramen=[(4.55,7.35,1),(7.85,7.35,1),(4.55,5.25,1),(7.85,5.25,1),(4.55,3.15,1),(7.85,3.15,1)],top=8.75,dak='mansard',rijen=3,kl=V(muur=(.30,.26,.72),dak=(.10,.14,.42),deur=(1,.62,.04),baksteen=(.42,.38,.86),behang2=(.95,.45,.25)),
   deco=['rolkast','luifels','ster'],luik=[1,2],rad=(6.2,6.3),luifel=[(7.85,4.18)],bew=V(oor='punt',mint=(.20,.17,.52),mint2=(.78,.76,1),japon=(.95,.80,.20),hoofd='nacht')),
-V(ramen=[(4.55,7.35,1),(7.85,7.35,1),(4.55,5.25,1),(7.85,5.25,1),(4.55,3.15,1),(7.85,3.15,1)],top=8.75,dak='mansard',rijen=4,kl=V(muur=(1,.80,.42),dak=(.04,.46,.46),deur=(.60,.04,.10),baksteen=(1,.92,.70),dak2=(1,.62,.06)),
-  deco=['rolkast','waslijn','hotel','bakken2'],luik=[3],rad=(6.2,4.3),lijn=[4.12],bew=V(oor='hoorn',mint=(.98,.96,.92),mint2=(1,.84,.70),japon=(.55,.03,.10),hoofd='kroon')),
+V(ramen=[(4.55,6.5,1.06),(7.85,6.5,1.06),(4.55,3.5,1.06),(7.85,3.5,1.06)],top=8.1,dak='mansard',rijen=4,kl=V(muur=(1,.80,.42),dak=(.04,.46,.46),deur=(.60,.04,.10),baksteen=(1,.92,.70),dak2=(1,.62,.06)),
+  deco=['hotel','bakken2'],bew=V(oor='hoorn',mint=(.98,.96,.92),mint2=(1,.84,.70),japon=(.55,.03,.10),hoofd='kroon')),
 ]

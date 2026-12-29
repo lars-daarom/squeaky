@@ -18,19 +18,19 @@ IND=V(
  M=V(r=[(4.6,6.5,1.3),(7.95,6.8,1),(4.6,3.3,1.1),(7.95,3.9,1.3)],top=8.3,mid=[(6.27,5.1),(6.27,7.5),(6.27,3.5)]))
 WR=[None,
  V(naam='Sunny Harbor',dief='meeuw',levels=[
-  ('Swing low','A','P0'),('Ropes and buoys','B','P0P3'),('Sea breeze','G','V3.4P1'),('Rusty taps','C','T0U2U3'),('Foam party','E','Z0'),('Gull squad','F','D0D3P1'),('Deck wash','M','P0T0D1'),('Captain\'s cabin','D','L1L3P4'),('Storm warning','H','V4.6P0P3D1'),('The lighthouse inn','E','L3P0P4T1D1V2')]),
+  ('Swing low','A','P0'),('Ropes and buoys','B','P0P3'),('Sea breeze','G','V3.4P1'),('Rusty taps','C','T0U2U3'),('Foam party','E','Z0'),('Gull squad','F','D0D3P1'),('Deck wash','M','P0T0D1'),('Captain\'s cabin','D','L1L3P4'),('Storm warning','H','V4.6P0P3D1'),('Stinky Ink', 'G', 'T0')]),
  V(naam='Frosty Peaks',dief='pinguin',levels=[
-  ('Break the ice','A','I0'),('Cold snap','C','I0I3'),('Snowed in','D','I1I3V2.6'),('Swinging lanterns','H','P0P3I2'),('Warm bubbles','E','Z0I2I3'),('Penguin parade','F','D0D3I1'),('Laundry on ice','G','W0W2I2'),('Frozen wheel','D','L1L3I0I4'),('Blizzard','B','V5I0I1I3'),('Summit lodge','E','L2I1I4P3D0V2.4')]),
+  ('Break the ice','A','I0'),('Cold snap','C','I0I3'),('Snowed in','D','I1I3V2.6'),('Swinging lanterns','H','P0P3I2'),('Warm bubbles','E','Z0I2I3'),('Penguin parade','F','D0D3I1'),('Laundry on ice','G','W0W2I2'),('Frozen wheel','D','L1L3I0I4'),('Blizzard','B','V5I0I1I3'),('Frostbeard', 'H', 'T0')]),
  V(naam='Candy Carnival',dief='meeuw',levels=[
-  ('Pop!','A','B0B1'),('Balloon parade','B','B0B1B3'),('The big one','L','B0B0B0'),('Now you see it','C','K0K3'),('Sugar foam','E','Z0B2B5'),('Peekaboo','F','K1K2B4'),('Ferris swing','H','P0P1K2'),('Popcorn thieves','M','D0D3B1K2'),('Three ring circus','J','B0K1P2K3B5'),('The grand big top','E','K0K3B1B4P5Z0')]),
+  ('Pop!','A','B0B1'),('Balloon parade','B','B0B1B3'),('The big one','L','B0B0B0'),('Now you see it','C','K0K3'),('Sugar foam','E','Z0B2B5'),('Peekaboo','F','K1K2B4'),('Ferris swing','H','P0P1K2'),('Popcorn thieves','M','D0D3B1K2'),('Three ring circus','J','B0K1P2K3B5'),('Gummo', 'G', 'T0')]),
  V(naam='Dune Town',dief='aap',levels=[
-  ('Dust devil','A','N1'),('Dry season','C','T0N1'),('Oasis','I','T0N1P0'),('Market day','B','U2U3N1D0'),('Mirage','E','Z0N1K2'),('Caravan stop','G','W0N1T0'),('Sandblast','H','V4.4N1'),('Clockwork bazaar','D','L1L3N1K4'),('The long thirst','K','N1B1K4'),('Sultan\'s palace','E','L2N1T1K1P4D0V2')]),
+  ('Dust devil','A','N1'),('Dry season','C','T0N1'),('Oasis','I','T0N1P0'),('Market day','B','U2U3N1D0'),('Mirage','E','Z0N1K2'),('Caravan stop','G','W0N1T0'),('Sandblast','H','V4.4N1'),('Clockwork bazaar','D','L1L3N1K4'),('The long thirst','K','N1B1K4'),('Sandy Ears', 'H', 'T0')]),
  V(naam='Jungle Canopy',dief='aap',levels=[
-  ('Snail trail','A','S0'),('Slow and slimy','B','S0S3'),('Monkey business','G','D0D1S2'),('Vine swing','F','P0P3S2'),('Leaf bath','E','Z0S1S4'),('Rain drums','D','L1L3S0'),('Hanging garden','M','P0P3S1T0'),('Temple steps','I','D0S1S2B0'),('Hungry canopy','J','S0S2P4D1S5'),('Treetop temple','E','L3S0S5P2D1Z0V2')]),
+  ('Snail trail','A','S0'),('Slow and slimy','B','S0S3'),('Monkey business','G','D0D1S2'),('Vine swing','F','P0P3S2'),('Leaf bath','E','Z0S1S4'),('Rain drums','D','L1L3S0'),('Hanging garden','M','P0P3S1T0'),('Temple steps','I','D0S1S2B0'),('Hungry canopy','J','S0S2P4D1S5'),('Bog Frog', 'G', 'T0')]),
  V(naam='Neon City',dief='drone',levels=[
-  ('Open late','A','K0K1'),('Rush hour','B','K0K1K2K3'),('Drone zone','G','D0D3K1'),('Skyline wind','H','V5K2K3'),('Bubble tea','E','Z0K2K3'),('Penthouse','L','D0P0'),('Night market','C','U2U3K0D1S1'),('Power cut','D','L1L3K0D4'),('Downtown','K','K0K2K4K6D1'),('Tower of lights','E','L2K1K4P3D0T1V2.6')]),
+  ('Open late','A','K0K1'),('Rush hour','B','K0K1K2K3'),('Drone zone','G','D0D3K1'),('Skyline wind','H','V5K2K3'),('Bubble tea','E','Z0K2K3'),('Penthouse','L','D0P0'),('Night market','C','U2U3K0D1S1'),('Power cut','D','L1L3K0D4'),('Downtown','K','K0K2K4K6D1'),('Glitch', 'H', 'T0')]),
  V(naam='Moon Base',dief='drone',levels=[
-  ('Low gravity','A','T0'),('Through the hoop','B','O0'),('Moon dust','G','N1O3'),('Orbit','H','P0P1O2'),('Zero G foam','E','Z0O4'),('Airlock','C','K0K1O3'),('Robot rush','F','D0D3K1I2'),('Meteor shower','M','B0B1O3N1'),('Dark side','D','L1L3O4I0D2'),('Mission complete','E','L2O5K1I3P4D0T1')])]
+  ('Low gravity','A','T0'),('Through the hoop','B','O0'),('Moon dust','G','N1O3'),('Orbit','H','P0P1O2'),('Zero G foam','E','Z0O4'),('Airlock','C','K0K1O3'),('Robot rush','F','D0D3K1I2'),('Meteor shower','M','B0B1O3N1'),('Dark side','D','L1L3O4I0D2'),('Cosmo Goo', 'G', 'T0')])]
 # kleur per wereld: lucht, vuil, pad, gras, materiaal
 PAL=[None,
  V(steen=(.96,.80,.58),steen2=(1,.88,.68),stoep=(.80,.52,.28),gras=(.98,.80,.46),heuvel1=(.95,.76,.44),heuvel2=(.30,.70,.72),blad=(.06,.62,.32),blad2=(.34,.80,.20),blad3=(.70,.92,.22)),
@@ -82,6 +82,7 @@ def maak(w):
             if k=='N':lv['zand']=1
             if k=='V':lv['wind']=float(a)
             if k=='O':lv['poort']=[*mid.pop(0),i]
+        if n==9:lv['baas']=1
         # badeend verstoppen op een vrije plek
         top=L['top'];lv['eend']=[[6.2,2.38,-1.28],[8.9,top+.28,-1.36],[3.3,top+.28,-1.36],[L['r'][-1][0]+.62*L['r'][-1][2],round(L['r'][-1][1]-.68*L['r'][-1][2]-.13,2),-1.36],[6.2,top+.28,-1.36]][(n*2+w)%5]
         c['spel']=lv;uit.append(c)

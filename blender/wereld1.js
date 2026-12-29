@@ -10,7 +10,7 @@ export const LEVELS=[
  {naam:'Laundry day',tip:'was',ramen:[[4.55,6.5,1.06],[7.85,6.5,1.06],[4.55,3.5,1.06],[7.85,3.5,1.06]],top:8.1,cap:3.0,dag:.30,was:[[7.42,['trui','sok']],[4.42,['broek','trui']]],bewoner:'Fitz',lid:[.30,.60,.04],eend:[3.05,4.56,-1.13]},
  {naam:'Windy corner',tip:'wind',ramen:[[4.55,7.15,1],[7.85,7.15,1],[4.55,4.3,1.18],[7.85,4.3,1.18]],top:8.6,cap:3.0,dag:.46,wind:4.2,haan:[6.2,10.95,-2.85],bewoner:'Zeph',lid:[.10,.46,.80],eend:[8.95,3.36,-1.36]},
  {naam:'Night shift',tip:'',ramen:[[4.55,7.35,1],[7.85,7.35,1],[4.55,5.25,1],[7.85,5.25,1],[4.55,3.15,1],[7.85,3.15,1]],top:8.75,cap:3.6,dag:.70,luik:[1,2],rad:[6.2,6.3],luifel:[[7.85,4.18]],duif:[3],bewoner:'Luna',lid:[.12,.10,.40],eend:[6.2,8.46,-1.62]},
- {naam:'Grand hotel',tip:'',ramen:[[4.55,7.35,1],[7.85,7.35,1],[4.55,5.25,1],[7.85,5.25,1],[4.55,3.15,1],[7.85,3.15,1]],top:8.75,cap:3.5,dag:.34,luik:[3],rad:[6.2,4.3],was:[[4.12,['sok','broek']]],zeep:[[6.2,8.05]],duif:[1],wind:1.8,bewoner:'Baron',lid:[.70,.46,.34],eend:[6.45,7.72,-1.50]}
+ {naam:'Mudwig',baas:1,ramen:[[4.55,6.5,1.06],[7.85,6.5,1.06],[4.55,3.5,1.06],[7.85,3.5,1.06]],top:8.1,cap:3.5,dag:.34,bewoner:'Baron',lid:[.70,.46,.34],eend:[6.45,7.72,-1.50]}
 ];
 // hoeden: verdiend met spelen, nooit te koop
 export const HOEDEN=[{k:'emmer',naam:'Bucket',g:0},{k:'h_feest',naam:'Party cone',g:4},{k:'h_boot',naam:'Paper boat',g:9},{k:'h_pot',naam:'Flowerpot',g:15},{k:'h_kroon',naam:'Crown',g:24},{k:'h_eend',naam:'Golden duck',e:10}];

@@ -7,3 +7,5 @@ test/*.png
 test/*.jpg
 test/v?.js
 test/lev.js
+test/b[bsp].js
+test/por.js

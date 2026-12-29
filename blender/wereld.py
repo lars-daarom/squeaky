@@ -71,6 +71,8 @@ if WAT.startswith('huis'):
     exec(open('/home/claude/squeaky/blender/huis.py').read())
 elif WAT.startswith('wereld'):
     exec(open('/home/claude/squeaky/blender/omgeving.py').read())
+elif WAT=='bazen':
+    exec(open('/home/claude/squeaky/blender/bazen.py').read())
 elif WAT=='straat':
     exec(open('/home/claude/squeaky/blender/straat.py').read())
 else:

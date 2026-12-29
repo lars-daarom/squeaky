@@ -30,10 +30,12 @@
 </head><body>
 <main id="stage">
  <canvas id="c" aria-label="Bo on his cherry picker in front of a house with dirty windows"></canvas>
+ <div class="fade-top" aria-hidden="true"></div><div class="fade-bottom" aria-hidden="true"></div>
  <div id="zand" aria-hidden="true"></div>
  <div id="hud" class="uit">
   <button id="pauze" aria-label="Pause"><img src="assets/ui/pauze.webp" alt=""></button>
   <div id="meter"><div id="buis" role="img" aria-label="Water left"><canvas id="golf" width="300" height="38"></canvas><img src="assets/ui/meter.webp" alt=""></div><div id="edels" role="img" aria-label="Diamonds still within reach"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div></div>
+  <div id="baas" hidden role="img" aria-label="Boss dirt left"><b class="num"></b><span><i></i></span></div>
   <div id="hoog" role="slider" tabindex="0" aria-label="Lift height" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><img src="assets/ui/rail.webp" alt=""><b><img src="assets/ui/hendel.webp" alt=""></b></div>
   <button id="spuit" aria-label="Spray, drag to aim"><img src="assets/ui/spuit.webp" alt=""></button>
   <div id="uitleg" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 26V9.500a4 4 0 0 1 8 0V20l12 2.600c3 .7 4.500 2.900 4 6L39.500 38c-.7 4-3.500 6-7.500 6h-7.500c-3 0-5-1-6.700-3.500L9 29.500c-2.300-3.500 1.700-6.800 4.700-4.300z" fill="#fff" stroke="#12333b" stroke-width="3" stroke-linejoin="round"/></svg></div>
@@ -50,6 +52,7 @@
  <pre id="proef" hidden></pre>
  <div id="load"><img src="assets/icon-192.png" alt=""><div class="spoor"><i id="balk"></i></div></div>
 </main>
+<div class="edge-top" aria-hidden="true"></div><div class="edge-bottom" aria-hidden="true"></div>
 <script type="module" src="src/game.js"></script>
 <script type="module">if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)&&window===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>

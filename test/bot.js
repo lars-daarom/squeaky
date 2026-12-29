@@ -1,6 +1,6 @@
 // testspeler: speelt een level zoals een redelijke speler, zonder haarsimulatie zodat het snel gaat
 b.snel=1;window.bot=async(n,z={})=>{b.G.stil=0;const st=performance.now();b.op.mis[n]=0;await b.begin(n);b.zetDag(b.LEVELS[n].dag);let t=0,uit=[];const L=b.LEVELS[n],fout=z.fout??.12,dood=z.dood??.12;while(b.G.mode!=='eind'&&t<240&&!(b.G.stil)){if(b.G.mode==='speel'){const s=b.STOPS[b.G.stop],D=b.DI;let doel=D.doel();if(doel&&Math.abs(doel.x-s.col)>1.7)doel=null;if(doel&&z.geenZeep&&!(D.luik.length&&D.open<1))doel=null;
- const sl=Math.sin(t*1.7)*fout,kijk=Math.floor(t/2.2)%8!==7;let x,y;const w=s.w.filter(i=>!b.game.ok[i]&&!D.dicht(i)).sort((a,c)=>b.WIN[c][1]-b.WIN[a][1]);
+ const sl=Math.sin(t*1.7)*fout,kijk=Math.floor(t/2.2)%8!==7;let x,y;const w=s.w.filter(i=>!b.game.ok[i]&&!D.dicht(i)&&!(D.baas.aan&&/zit|laadt|gooit|boer|spring|val/.test(D.baas.st)&&Math.hypot(b.WIN[i][0]-D.baas.p.x,b.WIN[i][1]-D.baas.p.y)<1)).sort((a,c)=>b.WIN[c][1]-b.WIN[a][1]);
  const pt=L.poort&&w[0]===L.poort[2];if(!w.length&&!doel){b.spOn(false)}else{if(doel){x=doel.x+sl;y=doel.y+sl;b.setH(doel.y-1.5)}else{const W=b.WIN[w[0]],k=W[2];x=W[0]+.60*k*Math.sin(t*2.6)+sl;y=W[1]+.10+.48*k*Math.cos(t*.95)+sl;const luif=(L.luifel||[]).some(a=>Math.abs(a[0]-W[0])<1&&a[1]>W[1]&&a[1]<W[1]+1.6);b.setH(W[1]-(luif?3.0:1.75));if(pt){x=L.poort[0]+.50*Math.sin(t*2.6);y=L.poort[1]-.04+.46*Math.cos(t*.95);b.setH(y-1.6)}}
   b.AT.x=x-s.col-(L.wind?D.wind*.14:0);b.AT.y=y-b.tip.y;if(b.S.fatT<=0||(!b.S.squirt&&kijk))b.druk();if(!kijk&&b.S.fatT>0)b.spOn(false)}}
  adv(1/30);t+=1/30}

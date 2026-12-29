@@ -18,6 +18,9 @@ if n.startswith('huis'):
         if k=='dmond':ob.location=(1.55,-3.72,3.25)
     kijk(n,(5.2,-20,5.4),(5.2,0,5.7),.62,460,620)
 elif n=='straat' or n.startswith('wereld'):kijk(n,(3,-20,4.5),(3,0,3.2),1.0,1200,560)
+elif n=='bazen':
+    for k in range(1,9):sc.objects[f'Lift_b{k}'].location=(((k-1)%4)*3.4,0,-((k-1)//4)*3.4);sc.objects[f'Lift_p{k}'].location=(((k-1)%4)*3.4-1.45,-.6,-((k-1)//4)*3.4)
+    kijk('bazen',(5,-24,-1.2),(5,0,-1.3),.62,1300,720)
 else:
     x=0
     for ob in [o for o in sc.objects if o.name.startswith('Lift_')]:ob.location=((x%9)*1.3,0,-(x//9)*1.3);x+=1
