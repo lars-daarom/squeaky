@@ -1,31 +1,29 @@
 // Alles wat je op een gevel kunt raken: luifels, rolluiken met een waterrad, zeep, duiven, wasgoed, wind en de verstopte badeend.
+import {maakPuzzel} from './puzzel.js';
 export function maakDingen(x){const{T,scene,shStat,geo,mat,FU,FX,geluid,drop,plop,game}=x,V3=(a=0,b=0,c=0)=>new T.Vector3(a,b,c),R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
- const G=new T.Group();scene.add(G);const D={G,lv:null,luik:[],rad:null,zeep:[],duif:[],was:[],slinger:[],ballon:[],klap:[],slak:[],ton:[],poort:null,eend:null,haan:null,g:9.5,storm:0,wind:0,t:0,open:0};
+ const G=new T.Group();scene.add(G);const D={water:v=>x.water(v),G,lv:null,zeep:[],duif:[],was:[],slinger:[],ballon:[],klap:[],slak:[],ton:[],poort:null,eend:null,haan:null,g:9.5,storm:0,wind:0,t:0,open:0};
  const mk=(k,p,s=1,ouder=G)=>{const m=new T.Mesh(geo(k),mat);m.position.set(...p);m.scale.setScalar(s);m.frustumCulled=false;ouder.add(m);return m};
  // wegwaaiende blaadjes maken de wind zichtbaar
  const NBL=46,bl=new T.InstancedMesh(new T.PlaneGeometry(.17,.10),new T.MeshBasicMaterial({side:T.DoubleSide}),NBL);bl.frustumCulled=false;scene.add(bl);const bp=Array.from({length:NBL},(_,i)=>{bl.setColorAt(i,new T.Color([0x6fd02a,0xffc21a,0xff7a2a][i%3]));return{p:V3(R()*14-2,R()*9,R()*2.5-1.2),f:R()*6,v:.7+R()*.6}});const q=new T.Object3D();
  const spat=(d,vx=1,vy=1,vz=1.4)=>{d.b=4;d.v.set((R()-.5)*2.4*vx,(R()-.25)*1.9*vy,vz*(.5+R()*.8));d.s*=.5};
+ const PZ=D.pz=maakPuzzel({...x,G,geo,mat,spat,licht:()=>x.licht(),speelt:()=>x.speelt()});
  const touwG=new T.CylinderGeometry(.022,.022,1,6),touwM=new T.MeshBasicMaterial({color:0x232a4d}),kleur=[[255,70,80],[255,205,30],[60,190,255],[150,110,255],[90,225,120]],balG=[];
  const bal=i=>balG[i]||(balG[i]=(()=>{const g=geo('bal').clone(),c=g.attributes.aC.array.slice();for(let k=0;k<c.length;k+=3)c.set(kleur[i],k);g.setAttribute('aC',new T.BufferAttribute(c,3,true));return g})());
  const schijf=(k,o,r)=>{const m=new T.Mesh(new T.CircleGeometry(r,30),new T.MeshBasicMaterial({color:k,transparent:true,opacity:o,depthWrite:false}));m.renderOrder=5;m.frustumCulled=false;G.add(m);return m};
- D.zet=(lv,heeftEend)=>{D.lv=lv;G.clear();const nr=lv.w+1;D.slinger=(lv.slinger||[]).map(([a,b,L,am],i)=>{const m=mk('sl'+Math.max(2,nr),[a,b-L,-.97],1.4),t=new T.Mesh(touwG,touwM);t.scale.y=L;G.add(t);return{m,t,a,b,L,am,th:am*(i%2?-1:1),v:0}});
+ D.zet=(lv,heeftEend)=>{D.lv=lv;PZ.weg();G.clear();const nr=lv.w+1;D.slinger=(lv.slinger||[]).map(([a,b,L,am],i)=>{const m=mk('sl'+Math.max(2,nr),[a,b-L,-.97],1.4),t=new T.Mesh(touwG,touwM);t.scale.y=L;G.add(t);return{m,t,a,b,L,am,th:am*(i%2?-1:1),v:0}});
   D.duw=D.duwT=D.stormT=0;D.ijsL=[...(lv.ijs||[])];D.maakBallon=(a,b,i)=>D.ballon.push(ballon([a,b],i));D.vries=i=>{FU.ijs.value[i]=1;if(!D.ijsL.includes(i))D.ijsL.push(i)};D.maakSlak=(i,k,leven)=>{if(D.slak.filter(s=>!s.weg).length<3){const s=slak(i,k);s.leven=leven;D.slak.push(s)}};D.maakKlap=(i,f,over)=>{const k=klap(i,0);k.f=3.3-D.t%5.4+f*.2;k.over=over;D.klap.push(k)};
   const ballon=([a,b,w],i)=>{const m=mk('bal',[a,b,-1.05]);m.geometry=bal((i*2+lv.n)%5);const t=new T.Mesh(touwG,touwM);t.scale.set(.4,.9,.4);G.add(t);return{m,t,p:V3(a,b,-1.05),f:i*2.1,raak:0,q:0,v:0,vv:0,weg:0,k:kleur[(i*2+lv.n)%5]}};D.ballon=(lv.ballon||[]).map(ballon);
   const klap=(i,k)=>{const w=lv.ramen[i];return{i,w,m:mk('klap',[w[0],w[1]+.68*w[2],-1.64],w[2]),f:k*2.35,dicht:0}};D.klap=(lv.klap||[]).map(klap);
   const slak=(i,k)=>{const w=lv.ramen[i];return{i,w,m:mk('slak',[w[0],w[1],-1.60],1.0),x:k%2?-.4:.4,d:k%2?1:-1,t:0,leven:24,weg:0,v:0}};D.slak=(lv.slak||[]).map(slak);
   D.ton=(lv.ton||[]).map(p=>({p,m:mk('ton',[p[0],p[1],-1.22]),n:0,op:0,q:0}));D.storm=0;D.poort=null;
   if(lv.poort){const[a,b,i]=lv.poort,w=lv.ramen[i];D.poort={a,b,i,w,m1:mk('poort1',[a,b,-1.22],1.05),m2:mk('poort2',[w[0],w[1],-1.12],1.05*w[2]),s1:schijf(0x35e6ff,.34,.52),koepel:schijf(0x9fe6ff,.16,.98*w[2]),glans:0};D.poort.s1.position.set(a,b,-1.24);D.poort.koepel.position.set(w[0],w[1],-1.30);D.poort.koepel.scale.y=.92}
-  x.storm(0);FU.stof.value=0;FU.ijs.value.fill(0);for(const i of lv.ijs||[])FU.ijs.value[i]=1;D.luik=[];D.zeep=[];D.duif=[];D.was=[];D.rad=D.eend=D.haan=null;D.open=0;D.w=0;D.tik=0;D.wind=0;D.t=0;
+  x.storm(0);FU.stof.value=0;FU.ijs.value.fill(0);for(const i of lv.ijs||[])FU.ijs.value[i]=1;D.zeep=[];D.duif=[];D.was=[];D.eend=D.haan=null;D.wind=0;D.t=0;
   const b=FU.blok.value;b.forEach(v=>v.set(0,-9,0,0));(lv.luifel||[]).forEach(([a,h],i)=>b[i].set(a,h+.42,1.0,1));
-  for(const i of lv.luik||[]){const w=lv.ramen[i],m=mk('luik',[w[0],w[1]+.68*w[2],-1.655],w[2]);D.luik.push({i,m,w,tril:0})}
-  if(lv.rad)D.rad=mk('rad',[...lv.rad,-1.42]);
   for(const p of lv.zeep||[]){const m=mk('zeep',[p[0],p[1],-1.36]),s=new T.Mesh(x.wolk,mat);s.position.set(p[0],p[1]+.05,-1.05);s.scale.setScalar(.001);s.frustumCulled=false;G.add(s);D.zeep.push({m,s,p,f:0,weg:0,zw:0,v:0})}
   for(const i of lv.duif||[]){const g=new T.Group();G.add(g);const so=x.dief(),B=so==='duif'?'duif':'dief_'+so,VL=so==='duif'?'vleugel':'vl_'+so;mk(B,[0,0,0],1.15,g);const v=[1,-1].map(s=>{const h=new T.Group();h.position.set(so==='drone'?0:-.02,so==='pinguin'?.46:so==='aap'?.42:.26,s*(so==='pinguin'?.24:so==='drone'?.12:.17));g.add(h);const m=mk(VL,[0,0,0],1.15,h);if(so==='drone')m.rotation.y=s>0?Math.PI:0;m.rotation.x=0;return h});D.duif.push({so,g,v,plek:i,st:'zit',t:2+R()*2,raak:0,leven:2,p0:V3(),p1:V3(),u:0});zit(D.duif.at(-1))}
   (lv.was||[]).forEach(([h,ks],r)=>ks.forEach((k,i)=>{const m=mk(k,[0,h,-1.11]);D.was.push({m,h,f:r*2.1+i*3.1416,z:0,v:0,br:k==='trui'?.50:.42,la:k==='trui'?.92:k==='sok'?.74:.52})}));
   if(!heeftEend){D.eend={m:mk('eend',lv.eend),st:0,t:0,p:V3(...lv.eend)}}
-  if(lv.haan)D.haan=mk('haan',lv.haan,1.25);bl.visible=!!(lv.wind||lv.zand||lv.baas);D.stil()};
- // rolluiken geven een vaste schaduw
- D.stil=()=>{};
+  if(lv.haan)D.haan=mk('haan',lv.haan,1.25);bl.visible=!!(lv.wind||lv.zand||lv.baas);PZ.zet(lv.pz||lv.fases?.[0],lv)};
  const plekken=()=>D.lv.ramen.map(w=>V3(w[0]+.28,w[1]+.68*w[2]+.44,-1.40));
  function zit(d){d.p1.copy(plekken()[d.plek]);d.g.position.copy(d.p1);d.g.rotation.set(0,-.5,0)}
  const vlieg=(d,weg)=>{d.st=weg?'weg':'vlieg';d.u=0;d.p0.copy(d.g.position);if(weg)d.p1.set(16,13,-4);else{const n=D.lv.ramen.length;let k=(d.plek+1+Math.floor(R()*(n-1)))%n;if(D.duif.some(e=>e!==d&&e.plek===k))k=(k+1)%n;d.plek=k;d.p1.copy(plekken()[k])}geluid.dief(d.so,weg)};
@@ -46,20 +44,18 @@ export function maakDingen(x){const{T,scene,shStat,geo,mat,FU,FX,geluid,drop,plo
   for(const e of D.duif)if((e.st==='zit')&&p.z<-1.08&&Math.abs(p.x-e.g.position.x)<.36&&Math.abs(p.y-e.g.position.y-.28)<.36){spat(d);if(++e.raak>5){e.raak=0;for(let i=0;i<9;i++)drop(e.g.position.clone().add(V3(0,.3,.2)),V3((R()-.5)*3,R()*2.4,R()*1.6),.03,4);e.leven--;vlieg(e,e.leven<=0);x.roep(e.leven>0?'Shoo!':'Bye bye!',e.g.position)}return true}
   for(const w of D.was)if(p.z<-1.03&&p.z>-1.24&&Math.abs(p.x-w.m.position.x)<w.br&&p.y<w.h+.02&&p.y>w.h-w.la){spat(d,.7,.6,.9);w.v-=.10;w.f+=.0035;return true}
   for(const z of D.zeep)if(!z.weg&&p.z<-1.0&&Math.hypot(p.x-z.p[0],p.y-z.p[1])<.36+.5*z.f){z.f+=.0085;z.v+=.05;spat(d);if(z.f>=1)knal(z);return true}
-  if(D.rad&&p.z<-1.12&&Math.hypot(p.x-lv.rad[0],p.y-lv.rad[1])<.66){D.w=Math.min(9,D.w+.14);spat(d,1.5,1.4);return true}
-  for(const l of D.luik)if(p.z<-1.54&&Math.abs(p.x-l.w[0])<.76*l.w[2]&&p.y<l.w[1]+.70*l.w[2]&&p.y>l.w[1]+.68*l.w[2]-1.38*l.w[2]*l.m.scale.y/l.w[2]){spat(d);l.tril=1;geluid.tik(.9);return true}
+  if(PZ.L&&PZ.raak(d))return true;if(d.b===7)return false;
   return false};
  const knal=z=>{z.weg=.001;geluid.plop();x.roep('Foamtastic!',V3(z.p[0],z.p[1]+.9,-1));for(let i=0;i<70;i++){const a=R()*6.283,v=1.5+R()*3.6;drop(V3(z.p[0],z.p[1],-1),V3(Math.cos(a)*v,Math.sin(a)*v+1,R()*2),.03+R()*.05,4)}
   D.lv.ramen.forEach((w,i)=>{if(Math.hypot(w[0]-z.p[0],w[1]-z.p[1])<2.75&&!dichtLuik(i)){FU.schuim.value[i]=1}})};
- const dichtLuik=D.dicht=i=>D.luik.some(l=>l.i===i)&&D.open<1||D.klap.some(k=>k.i===i&&k.dicht>.15);
+ const dichtLuik=D.dicht=i=>PZ.dicht(i)||D.klap.some(k=>k.i===i&&k.dicht>.15);
  D.stap=dt=>{const lv=D.lv;if(!lv)return;D.t+=dt;const t=D.t;
   // wind komt in vlagen, met stiltes ertussen om op te mikken
   D.g=lv.w===7?2.4:9.5;const vlaag=Math.pow(Math.max(0,Math.sin(t*.62+.6)),1.4)*Math.sign(Math.sin(t*.31+.3)||1);D.stormT=Math.max(0,D.stormT-dt);D.duwT=Math.max(0,D.duwT-dt);if(lv.zand||lv.baas){const f=(t+4)%13;const s=(lv.zand&&f>9.4||D.stormT>0)&&x.speelt()?1:0;if(s&&D.storm<.05)geluid.wind(4);D.storm+=(s-D.storm)*(1-Math.exp(-2.2*dt));FU.stof.value=D.storm;x.storm(D.storm)}else FU.stof.value=0;
   D.wind+=((lv.wind||0)*vlaag+D.storm*2.2+(D.duwT>0?D.duw:0)-D.wind)*(1-Math.exp(-3*dt));
   if(lv.wind||lv.zand||lv.baas){for(let i=0;i<NBL;i++){const b=bp[i];b.f+=dt*4*b.v;b.p.x+=(D.wind*1.5*b.v+Math.sin(b.f*.5)*.15)*dt;b.p.y+=(Math.sin(b.f)*.5-.16)*dt;if(b.p.x>12)b.p.x=-3;if(b.p.x<-3)b.p.x=12;if(b.p.y<.1)b.p.y=8.5;q.position.copy(b.p);q.rotation.set(b.f*1.3,b.f*.7,b.f);q.scale.setScalar(Math.min(1.25,.15+Math.abs(D.wind)*.55));q.updateMatrix();bl.setMatrixAt(i,q.matrix)}bl.instanceMatrix.needsUpdate=true;geluid.wind(Math.abs(D.wind))}else geluid.wind(0);
   if(D.haan){const d=D.wind>=0?0:Math.PI;D.haan.rotation.y+=(d-D.haan.rotation.y)*(1-Math.exp(-3*dt))+Math.sin(t*7)*.004*Math.abs(D.wind)}
-  if(D.rad){D.w*=Math.exp(-1.1*dt);D.rad.rotation.z-=D.w*dt;D.tik+=D.w*dt;if(D.tik>.785){D.tik=0;if(D.open<1)geluid.ratel(D.open)}if(D.open<1&&lv.luik){D.open=cl(D.open+(D.w*.082-.022)*dt,0,1);if(D.open>=1){geluid.klik();x.roep('Open!',V3(...lv.rad,-1));x.licht()}}
-   for(const l of D.luik){l.tril*=Math.exp(-9*dt);l.m.scale.y=l.w[2]*Math.max(.03,1-D.open*.985);l.m.position.z=-1.655+Math.sin(t*60)*.012*l.tril;l.m.visible=D.open<1}}
+  PZ.stap(dt);
   for(const z of D.zeep){z.zw+=(-z.zw*40-z.v*0)*dt;z.v*=Math.exp(-3*dt);z.m.rotation.z=Math.sin(t*3+z.p[0])*(.04+z.v*.12);if(!z.weg){z.s.scale.setScalar(.001+z.f*.42*(1+.05*Math.sin(t*11)))}else{z.weg+=dt;z.s.scale.setScalar(Math.max(.001,.42+z.weg*3-z.weg*z.weg*22));z.m.position.y-=z.weg*9*dt;z.m.rotation.z+=dt*5;if(z.weg>1.4)z.m.visible=z.s.visible=false}}
   const S=FU.schuim.value;for(let i=0;i<6;i++)if(S[i]>0){S[i]=Math.max(0,S[i]-dt*.55);if(S[i]<.92)x.pol[i]=Math.max(x.pol[i],.5)}
   for(const w of D.was){w.f+=dt*.42;w.v+=(-w.z*46-w.v*2.6+Math.cos(w.f)*.5+D.wind*.4*Math.sin(t*9))*dt;w.z=cl(w.z+w.v*dt,-.62,.5);w.m.position.x=6.2+2.55*Math.sin(w.f);w.m.rotation.x=-w.z;w.m.rotation.z=-Math.cos(w.f)*.10}
@@ -76,5 +72,5 @@ export function maakDingen(x){const{T,scene,shStat,geo,mat,FU,FX,geluid,drop,plo
   if(D.eend){const e=D.eend;e.t+=dt;if(!e.st){const k=Math.max(0,Math.sin(t*1.05)-.90)*10;e.m.rotation.z=Math.sin(t*26)*.16*k;e.m.position.y=e.p.y+Math.abs(Math.sin(t*13))*.05*k;e.m.rotation.y=-.5}else{e.m.position.y=e.p.y+4.4*e.t-6*e.t*e.t;e.m.position.z=e.p.z+e.t*3.2;e.m.rotation.y+=dt*13;e.m.scale.setScalar(1+e.t*.7);if(e.t>1.1){G.remove(e.m);D.eend=null}}}
  };
  // doelen voor de testspeler: eerst het rad, dan zeep
- D.doel=()=>{const lv=D.lv,b=D.baas?.doel();if(b)return b;if(D.luik.length&&D.open<1)return{x:lv.rad[0],y:lv.rad[1]};const z=D.zeep.find(z=>!z.weg);return z?{x:z.p[0],y:z.p[1]}:null};
+ D.doel=()=>{const b=D.baas?.doel();if(b)return b;const p=PZ.doel();if(p?.mech)return p;const z=D.zeep.find(z=>!z.weg);return z?{x:z.p[0],y:z.p[1],mech:1}:p};
  return D}

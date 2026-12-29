@@ -5,15 +5,19 @@ oud=open('/home/claude/squeaky/blender/wereld1.js').read()
 vb=json.load(open('/home/claude/squeaky/blender/verbruik.json')) if os.path.exists('/home/claude/squeaky/blender/verbruik.json') else {}
 import subprocess
 w1=json.loads(subprocess.run(['node','-e',oud.replace('export const LEVELS=','const LEVELS=').split('// hoeden')[0]+';console.log(JSON.stringify(LEVELS))'],capture_output=True,text=True).stdout)
+for n,l in enumerate(w1):
+    I=W.IND[l.pop('ind')];l['ramen']=[list(r) for r in I['r']];l['top']=I['top'];vr,_=W.puzzel(l,n,'ABCDEFGHEG'[n])
+    if 'zeep' in l:l['zeep']=[vr[0]]
 alles=[]
 for w in range(8):
     L=w1 if w==0 else [c['spel'] for c in W.maak(w)]
     for n,l in enumerate(L):
         l=dict(l);i=w*10+n;v=vb.get(str(i))
         # speling: hoeveel water een goede speler overhoudt. Per wereld loopt het op van ruim naar krap.
-        ruim=(2.25-.07*w)+(1.42-.035*w-(2.25-.07*w))*(n/9)
-        if n==4:ruim+=.18
-        if v:l['cap']=round(v*ruim/(.667+.22*len(l.get('ton',[]))),2)
+        a,b=1.55-.022*w,1.22-.013*w;ruim=a+(b-a)*(n/9)
+        if n==4:ruim+=.10
+        if n==0:ruim+=.10
+        if v:l['cap']=round(v*ruim/(.667+.22*len(l.get('ton',[]))+.30*max(0,len(l.get('fases',[]))-1)),2)
         l.setdefault('cap',3);l['w']=w;l['n']=n;alles.append(l)
 SFEER=[
  dict(naam='Little Town',dief='duif',vuil=[[.24,.15,.06],[.46,.33,.16]],pad=[[.40,.34,.50],[.60,.52,.66],[.80,.50,.52]],gras=[[.10,.42,.05],[.26,.68,.08],[.58,.90,.14],1],lied=[[262,330,392,523],[220,262,330,440],[175,262,349,440],[196,247,392,494]],tempo=.215,klank='triangle'),

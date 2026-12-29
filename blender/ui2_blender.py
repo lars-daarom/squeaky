@@ -1,5 +1,5 @@
 import sys
-WAT=sys.argv[1];ARG=list(sys.argv);_l=WAT in('logo','bo','icoon')
+WAT=sys.argv[1];ARG=list(sys.argv);_l=WAT in('logo','bo','icoon');_kaal='kaal' in ARG
 src=open('/home/claude/squeaky/blender/ui_blender.py').read();head=src[:src.index("if what=='logo':\n    light(")]
 sys.argv=['x','logo' if _l else 'knop'];exec(head)
 import shapely.geometry as G,shapely.affinity as AF
@@ -35,6 +35,13 @@ def ico(n):
         return UU(g)
     if n=='hoed':return UU([G.Polygon([(-.33,-.18),(.33,-.18),(.25,.46),(-.25,.46)]).buffer(.05),rr(1.12,.17,.085,0,-.27)]).difference(rr(.60,.09,.02,0,.02))
     if n=='slot':return UU([rr(.86,.66,.13,0,-.18),G.LineString([(-.25,.10),(-.25,.32)]+list(arcl(.25,math.pi,0,0,.32).coords)+[(.25,.10)]).buffer(.095)]).difference(UU([circ(.10,0,-.12),rr(.09,.24,.04,0,-.24)]))
+def _ico2(n,oud=ico):
+    if n in('links','rechts'):
+        s=1 if n=='rechts' else -1;return UU([G.Polygon([(s*.04,-.44),(s*.56,0),(s*.04,.44)]).buffer(.07,resolution=20),rr(.62,.30,.10,-s*.22,0)])
+    if n=='tandwiel':return UU([circ(.36)]+[AF.rotate(rr(.24,.22,.05,0,.43),k*45,origin=(0,0)) for k in range(8)]).difference(circ(.155))
+    if n=='thuis':return UU([rr(1.0,1.0,.26).difference(rr(.70,.70,.14)),rr(.44,.13,.04),rr(.13,.44,.04)])
+    return oud(n)
+ico=_ico2
 def rond(name,kl,do,i,px=220,wit=WH,streep=False):
     blad(circ(.90),kl,do);g=AF.scale(ico(i),1.02,1.02);g=AF.translate(g,0,.05);pl(g.buffer(.055),do,-.44,.10,.03);pl(g,wit,-.50,.14,.06)
     if streep:s=G.LineString([(-.55,-.46),(.55,.56)]);pl(s.buffer(.17),NA,-.56,.10,.04);pl(s.buffer(.105),CO,-.62,.12,.05)
@@ -45,6 +52,8 @@ def raam(w,h,kl,do,y=0,schoon=True):
     return inn
 if not _l:
     light((-5,-8,8),720,3,(1,.97,.92));light((7,-6,3),300,2.5,(.85,.94,1));light((0,-9,-6),120,4,(.7,.85,1))
+if WAT=='menu':rond('tandwiel',CY,CD,'tandwiel');rond('thuis',CY,CD,'thuis')
+if WAT=='rij':rond('links',YE,YD,'links');rond('rechts',YE,YD,'rechts')
 if WAT=='hoed':rond('hoed',CY,CD,'hoed')
 if WAT=='knop':
     rond('pauze',CY,CD,'pauze');rond('speel',LI,LD,'speel',300);rond('opnieuw',YE,YD,'opnieuw');rond('kaart',CY,CD,'kaart');rond('huis',CY,CD,'huis');rond('volgende',LI,LD,'volgende',300);rond('muziek',CY,CD,'muziek');rond('muziek0',CY,CD,'muziek',220,WH,True);rond('geluid',CY,CD,'geluid');rond('geluid0',CY,CD,'geluid0',220,WH,True);rond('hendel',YE,YD,'pauze') if False else None
@@ -146,7 +155,11 @@ if WAT=='logo':
     for k in range(34):
         a=q.random();sph((cx+(a-.5)*W*.96,-2.0,-.25+q.random()*1.4),.025+.06*q.random()**2,WA,(1,.5,1.15))
     for x_,z_,r_ in((.1,-.62,.20),(.34,-.74,.15),(-.10,-.76,.13),(W-.1,-.60,.22),(W-.38,-.74,.16),(W+.12,-.76,.13)):sph((x_,-2.0,z_),r_,SC)
-    bo.location=(cx,.95,.22);bo.scale=(1.12,)*3;light((cx,-9,2.5),200,3);shot2('logo',cx,.84,W+.75,1100,730,64)
+    bo.location=(cx,.95,.22);bo.scale=(1.12,)*3;light((cx,-9,2.5),200,3)
+    if _kaal:
+        for o_ in [bo,*bo.children_recursive]:o_.hide_render=True
+        shot2('logo2',cx,.42,W+.75,1100,480,64)
+    else:shot2('logo',cx,.84,W+.75,1100,730,64)
 
 if WAT=='icoon':
     ogen('open');q=np.random.default_rng(12)

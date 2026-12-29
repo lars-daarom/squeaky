@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Squeaky</title>
-<meta name="claude:search" content="Squeaky, a playable 3D window washing game. Drive Bo, a furry creature in a tub on a cherry picker, and spray dirty windows clean across 80 levels in eight worlds, from Little Town to a Moon Base. Dirty water runs down, neighbours open their curtains, and saving water earns diamonds. Awnings, water wheels, swinging buoys, ice, balloons, sandstorms, snails, drones and portals get in the way.">
-<meta name="description" content="Spray eight worlds squeaky clean with Bo. 80 levels, no ads.">
+<meta name="claude:search" content="Squeaky, a playable 3D window washing game. Drive Bo, a furry creature in a tub on a cherry picker, and spray dirty windows clean across 80 levels in eight worlds, from Little Town to a Moon Base. Dirty water runs down, neighbours open their curtains, and saving water earns diamonds. Almost every level is a puzzle with water wheels, leaking buckets, levers, funnels and bells, and the skunk Baron Grime returns in a bigger machine at the end of each world.">
+<meta name="description" content="Spray, puzzle and outsmart Baron Grime with Bo. 80 levels in eight worlds, no ads.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#29b3ff"><meta name="color-scheme" content="light only">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Squeaky"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
@@ -35,13 +35,22 @@
  <div id="hud" class="uit">
   <button id="pauze" aria-label="Pause"><img src="assets/ui/pauze.webp" alt=""></button>
   <div id="meter"><div id="buis" role="img" aria-label="Water left"><canvas id="golf" width="300" height="38"></canvas><img src="assets/ui/meter.webp" alt=""></div><div id="edels" role="img" aria-label="Diamonds still within reach"><i class="gem"></i><i class="gem"></i><i class="gem"></i></div></div>
-  <div id="baas" hidden role="img" aria-label="Boss dirt left"><b class="num"></b><span><i></i></span></div>
+  <div id="baas" hidden role="img" aria-label="Baron Grime's power"><b class="num"></b><span><i></i></span></div>
   <div id="hoog" role="slider" tabindex="0" aria-label="Lift height" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><img src="assets/ui/rail.webp" alt=""><b><img src="assets/ui/hendel.webp" alt=""></b></div>
+  <div id="rijden"><button id="links" aria-label="Drive left"><img src="assets/ui/links.webp" alt=""></button><button id="rechts" aria-label="Drive right"><img src="assets/ui/rechts.webp" alt=""></button></div>
   <button id="spuit" aria-label="Spray, drag to aim"><img src="assets/ui/spuit.webp" alt=""></button>
   <div id="uitleg" hidden aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 26V9.500a4 4 0 0 1 8 0V20l12 2.600c3 .7 4.500 2.900 4 6L39.500 38c-.7 4-3.500 6-7.500 6h-7.500c-3 0-5-1-6.700-3.500L9 29.500c-2.300-3.500 1.700-6.800 4.700-4.300z" fill="#fff" stroke="#12333b" stroke-width="3" stroke-linejoin="round"/></svg></div>
  </div>
  <div id="dim"></div>
- <div id="titel" class="laag"><img class="logo" src="assets/ui/logo.webp" alt="Squeaky"><div class="onder"><div class="hoek"><button id="tMuziek" class="mz" aria-label="Music on or off"><img src="assets/ui/muziek.webp" alt=""></button><button id="tGeluid" class="gl" aria-label="Sound on or off"><img src="assets/ui/geluid.webp" alt=""></button></div><button id="start" class="" aria-label="Play"><img src="assets/ui/start.webp" alt=""></button><div class="hoek re"><button id="hoedKnop" aria-label="Hats for Bo"><img src="assets/ui/hoed.webp" alt=""></button><div class="pil"><i class="gem"></i><span class="tg">0</span></div></div></div></div>
+ <div id="titel" class="laag">
+  <div class="decor" aria-hidden="true"><i class="wolk w1"></i><i class="wolk w2"></i><i class="ver"></i><img class="baron" src="assets/ui/baron.webp" alt=""><i class="stad"></i><i class="gras"></i><div class="wagen"><img src="assets/ui/wagen.webp" alt=""><img class="naaf n1" src="assets/ui/naaf.webp" alt=""><img class="naaf n2" src="assets/ui/naaf.webp" alt=""></div></div>
+  <img class="logo" src="assets/ui/logo2.webp" alt="Squeaky">
+  <button id="start" aria-label="Play"><img src="assets/ui/start.webp" alt=""></button>
+  <div id="instel"><div id="lade" hidden><button id="tMuziek" class="mz" aria-label="Music on or off"><img src="assets/ui/muziek.webp" alt=""></button><button id="tGeluid" class="gl" aria-label="Sound on or off"><img src="assets/ui/geluid.webp" alt=""></button></div><button id="tandwiel" aria-label="Settings" aria-expanded="false" aria-controls="lade"><img src="assets/ui/tandwiel.webp" alt=""></button></div>
+  <button id="hoedKnop" aria-label="Hats for Bo"><img src="assets/ui/hoed.webp" alt=""></button>
+  <button id="thuisKnop" aria-label="Add Squeaky to your Home Screen" hidden><img src="assets/ui/thuis.webp" alt=""></button>
+ </div>
+ <div id="thuis" class="laag" hidden role="dialog" aria-modal="true" aria-labelledby="thuisKop"><div class="vel"><img class="app" src="assets/icon-192.png" alt=""><h2 id="thuisKop">Add Squeaky to your Home Screen</h2><p>Plays full screen and works offline.</p><ol id="stappen"></ol><button id="zet" hidden>Add now</button><button id="thuisDicht">Close</button></div></div>
  <div id="levels" class="laag" hidden><header><button id="terug" aria-label="Back to the worlds"><img src="assets/ui/kaart.webp" alt=""></button><h2 class="num">Little Town</h2><span class="tel"><img src="assets/ui/eend.webp" alt=""><b class="num te">0/10</b></span></header><div id="tegels"></div></div>
  <div id="werelden" class="laag" hidden><header><button id="terug3" aria-label="Back to the title screen"><img src="assets/ui/huis.webp" alt=""></button><h2 class="num">Worlds</h2><span></span></header><div id="kaarten"></div></div>
  <div id="hoeden" class="laag" hidden><header><button id="terug2" aria-label="Back to the title screen"><img src="assets/ui/huis.webp" alt=""></button></header><div id="rek"></div></div>

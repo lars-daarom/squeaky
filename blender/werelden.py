@@ -17,20 +17,30 @@ IND=V(
  L=V(r=[(6.2,4.95,2.1)],top=7.5,mid=[]),
  M=V(r=[(4.6,6.5,1.3),(7.95,6.8,1),(4.6,3.3,1.1),(7.95,3.9,1.3)],top=8.3,mid=[(6.27,5.1),(6.27,7.5),(6.27,3.5)]))
 WR=[None,
- V(naam='Sunny Harbor',dief='meeuw',levels=[
-  ('Swing low','A','P0'),('Ropes and buoys','B','P0P3'),('Sea breeze','G','V3.4P1'),('Rusty taps','C','T0U2U3'),('Foam party','E','Z0'),('Gull squad','F','D0D3P1'),('Deck wash','M','P0T0D1'),('Captain\'s cabin','D','L1L3P4'),('Storm warning','H','V4.6P0P3D1'),('Stinky Ink', 'G', 'T0')]),
- V(naam='Frosty Peaks',dief='pinguin',levels=[
-  ('Break the ice','A','I0'),('Cold snap','C','I0I3'),('Snowed in','D','I1I3V2.6'),('Swinging lanterns','H','P0P3I2'),('Warm bubbles','E','Z0I2I3'),('Penguin parade','F','D0D3I1'),('Laundry on ice','G','W0W2I2'),('Frozen wheel','D','L1L3I0I4'),('Blizzard','B','V5I0I1I3'),('Frostbeard', 'H', 'T0')]),
- V(naam='Candy Carnival',dief='meeuw',levels=[
-  ('Pop!','A','B0B1'),('Balloon parade','B','B0B1B3'),('The big one','L','B0B0B0'),('Now you see it','C','K0K3'),('Sugar foam','E','Z0B2B5'),('Peekaboo','F','K1K2B4'),('Ferris swing','H','P0P1K2'),('Popcorn thieves','M','D0D3B1K2'),('Three ring circus','J','B0K1P2K3B5'),('Gummo', 'G', 'T0')]),
- V(naam='Dune Town',dief='aap',levels=[
-  ('Dust devil','A','N1'),('Dry season','C','T0N1'),('Oasis','I','T0N1P0'),('Market day','B','U2U3N1D0'),('Mirage','E','Z0N1K2'),('Caravan stop','G','W0N1T0'),('Sandblast','H','V4.4N1'),('Clockwork bazaar','D','L1L3N1K4'),('The long thirst','K','N1B1K4'),('Sandy Ears', 'H', 'T0')]),
- V(naam='Jungle Canopy',dief='aap',levels=[
-  ('Snail trail','A','S0'),('Slow and slimy','B','S0S3'),('Monkey business','G','D0D1S2'),('Vine swing','F','P0P3S2'),('Leaf bath','E','Z0S1S4'),('Rain drums','D','L1L3S0'),('Hanging garden','M','P0P3S1T0'),('Temple steps','I','D0S1S2B0'),('Hungry canopy','J','S0S2P4D1S5'),('Bog Frog', 'G', 'T0')]),
- V(naam='Neon City',dief='drone',levels=[
-  ('Open late','A','K0K1'),('Rush hour','B','K0K1K2K3'),('Drone zone','G','D0D3K1'),('Skyline wind','H','V5K2K3'),('Bubble tea','E','Z0K2K3'),('Penthouse','L','D0P0'),('Night market','C','U2U3K0D1S1'),('Power cut','D','L1L3K0D4'),('Downtown','K','K0K2K4K6D1'),('Glitch', 'H', 'T0')]),
- V(naam='Moon Base',dief='drone',levels=[
-  ('Low gravity','A','T0'),('Through the hoop','B','O0'),('Moon dust','G','N1O3'),('Orbit','H','P0P1O2'),('Zero G foam','E','Z0O4'),('Airlock','C','K0K1O3'),('Robot rush','F','D0D3K1I2'),('Meteor shower','M','B0B1O3N1'),('Dark side','D','L1L3O4I0D2'),('Cosmo Goo', 'G', 'T0')])]
+ V(naam='Sunny Harbor',dief='meeuw',levels=[('Bucket list', 'A', 'V2.6'), ('Drip by drip', 'B', 'P0'), ('Gull watch', 'G', 'D0'), ('Two buckets', 'C', 'P3'), ('Foam party', 'E', 'Z0'), ('Leaky lines', 'F', 'D0D3'), ('Deck wash', 'M', 'T0'), ('Spring tide', 'D', 'V3.4'), ("Captain's orders", 'H', 'D1'), ('Slop Sub', 'G', '')]),
+ V(naam='Frosty Peaks',dief='pinguin',levels=[('Break the ice', 'A', 'I0'), ('Cold snap', 'C', 'I0'), ('Thaw first', 'D', 'I1'), ('Frozen gears', 'H', 'P0'), ('Warm bubbles', 'E', 'Z0I2'), ('Penguin parade', 'F', 'D0'), ('Laundry on ice', 'G', 'W0'), ('Snowed in', 'D', 'I3'), ('Blizzard', 'H', 'V4'), ('Sleet Blower', 'H', '')]),
+ V(naam='Candy Carnival',dief='meeuw',levels=[('This or that', 'B', 'B0'), ('Left or right', 'C', 'B1B3'), ('Ups and downs', 'M', 'K3'), ('Popcorn thieves', 'G', 'D0'), ('Sugar foam', 'E', 'Z0B5'), ('Switcheroo', 'F', 'K4'), ('Ferris swing', 'H', 'P0'), ('Double trouble', 'D', 'D1B4'), ('Three ring circus', 'J', 'B1B4'), ('Goo Cannon', 'G', '')]),
+ V(naam='Dune Town',dief='aap',levels=[('The long way in', 'A', ''), ('Dry season', 'C', 'T0'), ('Oasis', 'I', 'N1'), ('Pipe dream', 'B', 'D0'), ('Mirage', 'E', 'Z0'), ('Caravan stop', 'G', 'N1'), ('Clockwork bazaar', 'H', 'T0'), ('Sandblast', 'D', 'N1'), ('The long thirst', 'K', 'B3'), ('Dust Scorpion', 'H', '')]),
+ V(naam='Jungle Canopy',dief='aap',levels=[('Two bells', 'B', 'S0'), ('Three bells', 'C', 'S1'), ('Monkey business', 'G', 'D0'), ('Slow and slimy', 'F', 'S1'), ('Temple song', 'E', 'S4'), ('Vine swing', 'D', 'P0'), ('Rain drums', 'M', 'D1'), ('Hanging garden', 'I', 'S1'), ('Hungry canopy', 'J', 'S0D2'), ('Swamp Stomper', 'G', '')]),
+ V(naam='Neon City',dief='drone',levels=[('Open late', 'B', 'D0'), ('Both at once', 'C', 'K0'), ('Cross wires', 'G', 'V3'), ('Drone zone', 'H', 'D1'), ('Combination lock', 'E', 'K5'), ('Penthouse', 'L', 'D0'), ('Night market', 'C', 'D0D1'), ('Power cut', 'D', 'V4'), ('Downtown', 'K', 'D2'), ('Smog Fortress', 'H', '')]),
+ V(naam='Moon Base',dief='drone',levels=[('Low gravity', 'A', ''), ('Through the hoop', 'B', 'O1'), ('Moon dust', 'G', 'O3O2O1O0'), ('Orbit', 'H', 'P0'), ('Zero G foam', 'E', 'Z0'), ('Airlock', 'C', 'D0'), ('Robot rush', 'F', 'B1D0'), ('Meteor shower', 'M', 'N1'), ('Dark side', 'D', 'D2'), ('Grime Titan', 'G', '')])]
+import json as _j,os as _o
+_d=_o.path.dirname(_o.path.abspath(__file__))+'/';PZ=_j.load(open(_d+'puzzels.json'));PLEK=_j.load(open(_d+'plekken.json'))
+LEER={1,2,3,10,20,30,40,42,50,61,71}
+def puzzel(lv,i,ind):
+    # zet de puzzel in het level en geeft de vrije plekken en de ramen zonder luik terug
+    p=PZ[i];vrij=[list(q) for q in PLEK[ind]];bezet=set()
+    if p and 'fases' in p:lv['fases']=[dict(f,ind=ind) for f in p['fases']]
+    elif p:lv['pz']=p
+    for f in lv.get('fases',[]) or [lv.get('pz')]:
+        if not f:continue
+        for m in f['m']:
+            for q in m.get('ps',[m['p']]):
+                if q in vrij:vrij.remove(q)
+            bezet|={r[0] for r in m.get('naar',[])}
+        bezet|={l[0] for l in f['luik']}
+    if i in LEER:lv['leer']=1
+    return vrij,bezet
 # kleur per wereld: lucht, vuil, pad, gras, materiaal
 PAL=[None,
  V(steen=(.96,.80,.58),steen2=(1,.88,.68),stoep=(.80,.52,.28),gras=(.98,.80,.46),heuvel1=(.95,.76,.44),heuvel2=(.30,.70,.72),blad=(.06,.62,.32),blad2=(.34,.80,.20),blad3=(.70,.92,.22)),
@@ -62,10 +72,12 @@ def maak(w):
         dk={1:[(.96,.24,.16),(.10,.34,.72),(.98,.60,.10)],2:[(.94,.97,1)]*3,3:[(.98,.28,.46),(.42,.34,.94),(1,.70,.12)],4:[(.10,.56,.62),(.98,.80,.24),(.20,.42,.74)],5:[(.20,.66,.14),(.36,.52,.16),(.12,.52,.26)],6:[(.10,.90,.96),(1,.24,.74),(.98,.84,.12)],7:[(.40,.86,.98),(.98,.56,.30),(.72,.52,1)]}[w][n%3]
         c=V(ramen=L['r'],top=L['top'],dak=DAK[w][n%len(DAK[w])],rijen=3+n%2,kl=V(muur=mu,dak=dk,dak2=tuple(x*.82 for x in dk),deur=d,baksteen=bk,behang1=colorsys.hls_to_rgb((hue+.1)%1,.66,.7),behang2=colorsys.hls_to_rgb((hue+.45)%1,.62,.75),behang3=colorsys.hls_to_rgb((hue+.75)%1,.66,.7),**P),
           deco=[],stijl=STIJL[w],wereld=w,bew=V(oor=['rond','lang','punt','hoorn','spriet'][(n*3+w)%5],mint=mint,mint2=lt,japon=jap,hoofd=HOOFD[w][n%4]))
-        lv=V(naam=naam,ramen=[list(r) for r in L['r']],top=L['top'],bewoner=NAAM[w][n],lid=[round(x*.7,3) for x in lid],dag=[.03,.12,.24,.36,.16,.06,.28,.44,.62,.30][n]);mid=list(L['mid'])
+        lv=V(naam=naam,ramen=[list(r) for r in L['r']],top=L['top'],bewoner=NAAM[w][n],lid=[round(x*.7,3) for x in lid],dag=[.03,.12,.24,.36,.16,.06,.28,.44,.62,.30][n]);mid,bezet=puzzel(lv,w*10+n,ind)
         if w==6:lv['dag']=[.70,.76,.80,.62,.74,.72,.78,.70,.76,.74][n]
         for k,a in re.findall(r'([A-Z])([\d.]*)',code):
             i=int(a) if a.isdigit() else 0;r=L['r'][min(i,len(L['r'])-1)];y=r[1]
+            if k in 'SKIO' and i in bezet or k in 'ZTO' and not mid:continue
+            if k=='O' and 'poort' in lv:continue
             if k=='L':
                 lv.setdefault('luik',[]).append(i);c['luik']=lv['luik']
                 if 'rad' not in lv:lv['rad']=list(mid.pop(0));c['rad']=tuple(lv['rad']);c['deco']+=['rolkast']
@@ -84,7 +96,7 @@ def maak(w):
             if k=='O':lv['poort']=[*mid.pop(0),i]
         if n==9:lv['baas']=1
         # badeend verstoppen op een vrije plek
-        top=L['top'];lv['eend']=[[6.2,2.38,-1.28],[8.9,top+.28,-1.36],[3.3,top+.28,-1.36],[L['r'][-1][0]+.62*L['r'][-1][2],round(L['r'][-1][1]-.68*L['r'][-1][2]-.13,2),-1.36],[6.2,top+.28,-1.36]][(n*2+w)%5]
+        top=L['top'];lv['eend']=[[3.5,top+.28,-1.36],[8.9,top+.28,-1.36],[3.3,top+.28,-1.36],[L['r'][-1][0]+.62*L['r'][-1][2],round(L['r'][-1][1]-.68*L['r'][-1][2]-.13,2),-1.36],[6.2,top+.28,-1.36]][(n*2+w)%5]
         c['spel']=lv;uit.append(c)
     return uit
 DATA=[V(naam='Little Town',dief='duif')]+[V(naam=x['naam'],dief=x['dief']) for x in WR[1:]]

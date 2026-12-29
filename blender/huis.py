@@ -34,7 +34,9 @@ if ST in('snoep','bamboe','vakwerk','neonwand'):
                 for z in np.arange(1.7+abs(dx)*2,TOP,.7):torus((x+dx,FY-.05,z),.09,.025,'z','bamboe2',12)
         if ST=='vakwerk':rbox((x,FY-.03,(1.42+TOP)/2),(.26,.16,TOP-1.42),.04,'hout',seg=2)
         if ST=='neonwand':rbox((x,FY-.02,(1.42+TOP)/2),(.24,.16,TOP-1.42),.05,'steen2',seg=2);rbox((x,FY-.12,(1.6+TOP)/2),(.06,.06,TOP-1.9),.025,('neon1','neon2','neon3')[NR%3],seg=2)
-def vrij(x,z,m=0):return z<TOP-.35 and all(abs(x-a)>WW*k/2+.36+m or abs(z-b)>WH*k/2+.40+m for a,b,k in WIN) and not(abs(x-6.2)<.75+m and z<2.4+m) and all(abs(z-l)>.2 for l in CF.get('lijn',[])) and not('rad' in CF and math.hypot(x-CF['rad'][0],z-CF['rad'][1])<.95)
+from werelden import puzzel as _pz
+_lv={};_pz(_lv,(W_-1)*10+NR-1,'ABCDEFGHEG'[NR-1] if W_==1 else __import__('werelden').WR[W_-1]['levels'][NR-1][1]);MECH=[q for f in(_lv.get('fases') or [_lv.get('pz')]) if f for m in f['m'] for q in m.get('ps',[m['p']])]
+def vrij(x,z,m=0):return all(math.hypot(x-a,z-b)>.85+m for a,b in MECH) and z<TOP-.35 and all(abs(x-a)>WW*k/2+.36+m or abs(z-b)>WH*k/2+.40+m for a,b,k in WIN) and not(abs(x-6.2)<.75+m and z<2.4+m) and all(abs(z-l)>.2 for l in CF.get('lijn',[])) and not('rad' in CF and math.hypot(x-CF['rad'][0],z-CF['rad'][1])<.95)
 q=np.random.default_rng(NR*13)
 SL=[(p[0],p[1]) for p in SP.get('slinger',[])]
 def stroken(z,m,hh,dik=.014,eind=.32):
